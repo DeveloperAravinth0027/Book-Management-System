@@ -1,0 +1,164 @@
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Books</title>
+    <script src="JavaScript/script.js"></script>
+     <link rel="stylesheet" href="CSS/Style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <style>
+   body{
+     background-image: url(/Photos/books-2596809_1280.jpg);
+     background-position: center;
+     background-repeat: no-repeat;
+     background-size: cover;
+
+   }
+
+
+ </style>
+
+<style>
+   button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #333;
+}
+
+button:hover {
+  color: green;
+}
+</style>
+ </head>
+ <body style=" display: flex;justify-content: center; align-items: center; flex-direction: column; margin: auto;">
+
+   <H1 style="color: rgb(230, 229, 231); margin-bottom: 20px; margin-top: 30px;">Available Books In This Library</H1>
+
+    <section  id="availableBookSection">
+       <table border="1" align="center"  >
+           <tr style="background-color: aqua; padding: 20px;">
+            <th width="40px">id</th>
+            <th width="160px">Name</th>
+            <th width="100px">Author</th>
+            <th width="100px">Price</th>
+             <th width="160px">Add to My Book</th>
+            <th width="100px">Edit</th>
+            <th width="100px">Delete</th>
+         
+           </tr>
+           <tbody id="Available" align="center">
+             
+            
+         </tbody>
+       </table>
+    </section>
+
+
+
+
+
+<!-- Put edit section right AFTER the table -->
+<section id="EditBookSection" style="display:none; text-align:center; border: 1px solid black; width: 6
+550px; height: 150px; margin-top: 20px; align-items: center; justify-content: center; background-color: aliceblue;">
+  <h3 style="color: crimson;">Edit Book</h3>
+  <input type="hidden" id="edit-id">
+  <p style="color: blue;">Name: <input type="text" id="edit-name"></p>
+  <p style="color: blue;">Author: <input type="text" id="edit-authorName"></p>
+  <p style="color: blue;">Price: <input type="number" id="edit-price"></p>
+  <button onclick="updateBook()" style="background-color: green; padding: 5px; color: aliceblue;">Update</button>
+  <button onclick="closeEdit()" style="background-color: aqua; padding: 5px; color: #333;">Cancel</button>
+</section>
+
+  
+
+  
+
+
+ </body>
+
+   <script>
+   window.onload = function() {
+    Availablebooks();
+       }
+
+// Load table
+function Availablebooks() {
+    fetch("http://localhost:8080/Show")
+    .then(response => response.json())
+    .then(Books => {
+        const data = document.getElementById("Available");
+        data.innerHTML = ""; // clear previous rows
+
+        Books.forEach(element => {
+            const row = `
+            <tr>
+               <td>${element.id}</td>
+               <td>${element.name}</td>
+               <td>${element.authorName}</td>
+               <td>${element.price}</td>
+               <td>
+                  <button onclick="addToMyBooks(${element.id}, '${element.name}', '${element.authorName}', ${element.price})">
+                      <i class="fa-solid fa-book" style="color: greenyellow;"></i>
+                  </button>
+               </td>
+               <td>
+                  <button onclick="editBook(${element.id}, '${element.name}', '${element.authorName}', ${element.price})">
+                      <i class="fa-solid fa-edit" style="color: green;"></i></i>
+                  </button>
+               </td>
+               <td>
+                  <button onclick="deleteBook(${element.id})">
+                      <i class="fa-solid fa-trash" style="color: crimson;"></i>
+                  </button>
+               </td>
+            </tr>
+            `;
+            data.innerHTML += row;
+        });
+    })
+    .catch(error => console.error("Error fetching books:", error));
+}
+
+// Edit section
+function editBook(id, name, authorName, price) {
+    document.getElementById("edit-id").value = id;
+    document.getElementById("edit-name").value = name;
+    document.getElementById("edit-authorName").value = authorName;
+    document.getElementById("edit-price").value = price;
+
+    document.getElementById("EditBookSection").style.display = "block";
+}
+
+function closeEdit() {
+    document.getElementById("EditBookSection").style.display = "none";
+}
+
+// Update book
+function updateBook() {
+    let id = parseInt(document.getElementById("edit-id").value);
+    let name = document.getElementById("edit-name").value;
+    let authorName = document.getElementById("edit-authorName").value;
+    let price = parseInt(document.getElementById("edit-price").value);
+
+    let updatedBook = { id, name, authorName, price };
+
+    fetch("http://localhost:8080/Update", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedBook)
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert("Book updated successfully!");
+        closeEdit();
+        Availablebooks(); // ✅ reload table properly
+    })
+    .catch(error => console.error("Error updating book:", error));
+}
+
+
+
+    </script>
+ </html>

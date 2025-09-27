@@ -1,0 +1,247 @@
+ *{
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+    scroll-behavior: smooth;    
+}
+
+#adminLogin{
+    height: 400px;
+    width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    background-color: aliceblue ;
+    border-radius: 0 20px 0 20px;
+
+
+         background: rgba(255, 255, 255, 0.2);  /* transparent white */
+        backdrop-filter: blur(10px);           /* blur effect */
+        -webkit-backdrop-filter: blur(10px);   /* Safari support */
+
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        color: black;
+       
+}
+#adminLogin h1{
+    margin-bottom: 40px;
+    color: whitesmoke;
+}
+#adminLogin button{
+    height: 20px;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    font-size: larger;
+    color: aliceblue;
+    background-color: green;
+    margin-bottom: 20px;
+}
+
+#adminLogin a{
+ 
+    text-decoration: none;
+    padding-left: 10px;
+    color: rgba(255, 255, 255, 0.982);
+}
+.NavSection{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    background-color: black;
+    color: aliceblue;
+    align-items: center;
+    padding-left: 30px;
+
+}
+nav{
+    width: 80%;
+    display: flex;
+    height: inherit;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.NavSection li{
+    list-style: none;
+    
+}
+.NavSection a{
+    text-decoration: none;
+    color: aliceblue;
+}
+
+#Landingpage{
+    height: 100%;
+    width: 80%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+#Landingpage p{
+    margin-top: 10px;
+}
+
+#myBookSect{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#newBookSection{
+    margin: auto;
+    height: 400px;
+    width: 50%;
+    border: 2px solid rgb(18, 223, 79);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+input{
+     height: 30px;
+    width: 200px;
+    border: none;
+}
+input:hover{
+
+    border: 0.2px solid black;
+}
+
+#newBookSection button{
+    height: 30px;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: green;
+    color: aliceblue;
+    border: none;
+    border-radius: 9px;
+}
+#availableBookSection{
+    width: 80%;
+   margin: auto;
+}
+
+table{
+    border-collapse: collapse;
+    margin: auto;
+    border: none;
+    
+}
+
+
+#BookDetails{
+    height: 300px;
+    width: 250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border:1px solid gray;
+     padding:30px 30px 30px 30px;
+}
+
+#BookDetails h3{
+    padding-bottom: 20px;
+    font-size: 2rem;
+    color: green;
+    font-weight: 900;
+}
+
+#BookDetails p{
+    font-size: 20px
+}
+
+#BookDetails button{
+    width: 90%;
+    background-color: green;
+    height: 50px;
+   margin-top: 20px;
+   font-size: 20px;
+   color: aliceblue;
+   border: none;
+}
+#MyBooks{
+    margin: auto;
+    height: 50%;
+    width: 80%;
+
+}
+
+#newAcc{
+    height: 400px;
+    width: 400px;
+    background-color: rgba(168, 108, 224, 0.493);
+    columns: white;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+
+      background: rgba(255, 255, 255, 0.2);  /* transparent white */
+        backdrop-filter: blur(10px);           /* blur effect */
+        -webkit-backdrop-filter: blur(10px);   /* Safari support */
+
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        color: black;
+
+
+}
+#newAcc button{
+    height: 50px;
+    width: 100%;
+    background-color: green;
+    border: none;
+    margin-bottom: 20px;
+    color: #f2f2f2;
+}
+
+#newAcc a{
+    text-decoration: none;
+    padding-left: 10px;
+}
+
+
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+tr{
+    background-color: white;
+}
+tr:hover {
+  background-color: #837e7eb9;
+  color: aliceblue;
+}
+
+
+
+
+
+

@@ -1,0 +1,77 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Account Register</title>
+    <link rel="stylesheet" href="/CSS/Style.css">
+     <style>
+
+        body{
+            background-image: url(/books-1163695_1280.jpg);
+        }
+     </style>
+   
+</head>
+<body>
+
+     <h1 style="color: rgb(249, 249, 249); display: flex; align-items: center; justify-content: center;margin-top: 30px;margin-bottom: 20px;">Create The New Account</h1>
+    <section id="newAcc">
+       
+    <form id="registerForm">
+    <label for="name">Enter the Name</label><br>
+    <input type="text" name="name" id="name" required><br><br>
+
+    <label for="email">Enter the Email</label><br>
+    <input type="email" name="email" id="email" required><br><br>
+
+    <label for="userNamae">Enter the User Name</label><br>
+    <input type="text" name="userName" id="userName" required><br><br>
+
+
+    <label for="pass">Password</label><br>
+    <input type="password" name="pass" id="pass" required><br><br>
+
+   <button type="submit" id="bookForm">Create Account</button><br>
+  <a href="Login.html" style="color: crimson">Already Have a Account? Login</a>
+    </form>
+
+
+
+    </section>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    // ✅ Collect form data
+    const user = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        userName: document.getElementById("userName").value,
+        password: document.getElementById("pass").value
+    };
+
+    try {
+        const response = await fetch("http://localhost:8080/users/saveUser", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(user)
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            alert("✅ Account Created Successfully!");
+            // Redirect to login page
+            window.location.href = "Login.html";
+        } else {
+            const errorData = await response.json();
+            alert("❌ Error creating account: " + JSON.stringify(errorData));
+        }
+    } catch (err) {
+        console.error("❌ Error:", err);
+        alert("❌ Server not reachable!");
+    }
+});
+</script>
+</body>
+</html>

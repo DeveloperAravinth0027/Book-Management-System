@@ -1,0 +1,71 @@
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book_Register</title>
+    <link rel="stylesheet" href="./CSS/Style.css">
+
+     <style>
+
+
+        body{
+            height: 100vh;
+            width: 100%;
+            background-image: url(/Photos/books-1163695_1280.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+     </style>
+
+
+ </head>
+ <body style="display: flex;">
+
+    <section id="newBookSection">
+     <h1 style="color: rgb(243, 243, 243);">New Book Register</h1>
+     <form action="http://localhost:8080/register" method="post" id="bookForm">
+       <label for="name">Name</label><br>
+       <input type="text" name="name" id="name" value="" required><br><br>
+       
+       <label for="author">Author</label><br>
+       <input type="text" name="authorName" id="authorName" value="" required><br><br>
+
+       <label for="price">Price</label><br>
+       <input type="number" name="price" id="price" value="" required><br><br>
+
+       <button type="submit">Sumit</button>
+     </form>
+
+    </section>
+
+
+    <script>
+
+     document.getElementById("bookForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // prevent normal form submission
+
+    const book = {
+        name: document.querySelector("#name").value,
+        authorName: document.querySelector("#authorName").value,
+        price: document.querySelector("#price").value
+    };
+
+    fetch("http://localhost:8080/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(book)
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("✅ Book Saved:", data);
+        // Redirect after saving
+        window.location.href = "AvailableBooks.html";
+         location.reload(); 
+    })
+    .catch(err => console.error("❌ Error:", err));
+});
+</script>
+    
+ </body>
+ </html>

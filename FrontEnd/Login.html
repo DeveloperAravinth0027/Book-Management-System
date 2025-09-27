@@ -1,0 +1,69 @@
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Login Page</title>
+    <link rel="stylesheet" href="CSS/Style.css">
+    <style>
+
+      body{
+        background-image: url(/Photos/books-8934573_1280.jpg);
+
+      }
+    </style>
+
+
+  </head>
+  <body>
+
+    <section id="adminLogin">
+         <h1 style="color: rgba(4, 21, 4, 0.835);">User Login</h1>
+         <form id="loginForm">
+            <label for="email" style="color: rgb(47, 249, 84);">Email</label><br>
+            <input type="text" name="email" id="email" required><br><br>
+            <label for="password"  style="color: rgb(47, 249, 84);">Password</label><br>
+            <input type="password" name="password" id="password" required><br><br>
+            <button type="submit">Login</button>
+
+             <a href="newAccountRegister.html">New User? Create Account</a>
+         </form>
+
+         
+  <p id="message" style="color:red;"></p>
+         
+    </section>
+   
+
+    
+  </body>
+
+     <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const userName = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        // ✅ Correct backend endpoint (Spring Boot controller)
+        const response = await fetch("http://localhost:8080/users/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: userName, password: password }) 
+          // backend expects "email" field, so map userName → email
+        });
+
+        if (response.ok) {
+          // ✅ redirect to index.html on success
+          window.location.href = "Home.html";
+        } else {
+          const data = await response.json();
+          document.getElementById("message").innerText = data.error || "Login failed!";
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("message").innerText = "Server not reachable!";
+      }
+    });
+  </script>
+  </html>

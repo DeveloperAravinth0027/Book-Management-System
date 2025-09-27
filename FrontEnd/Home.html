@@ -1,0 +1,64 @@
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System</title>
+    <link rel="stylesheet" href="./CSS/Style.css">
+    <style>
+      body{
+         height: 90%;
+           width: 100%; 
+         background-image: url(/Photos/books-5937716_1280.jpg);
+          
+             background-repeat: no-repeat;
+        background-size: cover;  
+            background-position: center;
+
+      }
+    </style>
+    
+ </head>
+ <body>
+    <Section class="NavSection">
+        <h2 style="color: greenyellow;">Book Store</h2>
+      <nav>
+        <li><a href="#Landingpage">Home</a></li>
+         <li><a href="AvailableBooks.html">Available Books</a></li>
+          <li><a href="myBooks.html">MyBooks</a></li>
+          <div class="new">
+             <li><a href="newBook.html">New Book Register</a></li>
+            
+          </div>
+           <button  id="logoutBtn" style="right: 20px; position: absolute; padding: 10px; border-radius: 15px; font-size: 15px; border: none;background-color: greenyellow; color: rgb(28, 29, 29);">LogOut</button>
+
+          
+      </nav>
+
+    </Section>
+
+
+    <section id="Landingpage">
+    <h1>WELCOME TO NEW BOOK STORE</h1>
+    <p>A Library Management System is software designed to simplify the process of maintaining books, users, and transactions within a library. It helps librarians store book information, track issued or returned books, and manage user records efficiently. The system reduces paperwork and human errors by providing a centralized database. Features include book registration, search functionality, user authentication, and reporting. Students and readers can easily find availability, while administrators update collections quickly. By digitizing records, the system saves time, improves accuracy, and ensures smooth library operations, offering a reliable solution for modern educational institutions and organizations.
+    </p>
+    </section>
+
+
+    <script>
+const logoutBtn = document.getElementById("logoutBtn");
+
+logoutBtn.addEventListener("click", function() {
+    // Clear session/local storage
+    sessionStorage.clear();
+    localStorage.clear();
+
+    // Redirect to login page
+    window.location.replace("index.html"); // ✅ use replace instead of href
+});
+
+
+
+    </script>
+    
+ </body>
+ </html>

@@ -1,0 +1,143 @@
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my_Books</title>
+    <link rel="stylesheet" href="CSS/Style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <script src="JavaScript/script.js"></script>  
+
+
+   <style>
+
+    body{
+      background-image: url(/Photos/open-book-1428428_1280.jpg);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+   </style>
+
+
+ </head>
+ <body style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: auto;">
+        
+
+      <h1 style="margin-top: 10px;margin-bottom: 10px; color: rgb(243, 243, 243);">My Books</h1>
+
+  
+  
+       <section  id="MyBooks">
+         <table border="1">
+           <tr style="background-color: aqua;">
+            <th width="40px">id</th>
+            <th width="160px">Name</th>
+            <th width="100px">Author</th>
+            <th width="100px">Price</th>
+            <th width="100px">Details</th>
+            <th width="100px">Remove</th>
+         
+           </tr>
+           <tbody id="MyBookData" align="center">
+            
+         </tbody>
+       </table>
+    </section>
+
+    <section id="BookDetails" style="display:none; background-color: aliceblue; margin-top:20px; border:1px solid gray; padding:20px; width: 350px; margin-left:auto; margin-right:auto;">
+  <h3>Book Details</h3>
+  <p><b>ID:</b> <span id="detail-id"></span></p>
+  <p><b>Name:</b> <span id="detail-name"></span></p>
+  <p><b>Author:</b> <span id="detail-authorName"></span></p>
+  <p><b>Price:</b> <span id="detail-price"></span></p>
+  <button onclick="closeDetails()">Back</button>
+</section>
+
+
+
+    
+
+
+
+ <script>
+     window.onload=function(){
+      MyBooks();
+   }
+
+
+     function MyBooks() {
+    fetch("http://localhost:8080/ShowMyBooks")
+      .then(response => response.json())
+      .then(myBooks => {
+        const data = document.getElementById("MyBookData");
+        data.innerHTML = ""; // clear old rows if reloaded
+        myBooks.forEach(element => {
+          var row = `
+           <tr>
+  <td>${element.id}</td>
+  <td>${element.name}</td>
+  <td>${element.authorName}</td>
+  <td>${element.price}</td>
+  <td><button onclick="showBookDetails(${element.id})"><i class="fa-solid fa-circle-info" style="color: green;""></i></button></td>
+  <td><button onclick="deleteBook(${element.id})"><i class="fa-solid fa-trash" style="color: crimson;""></i></button></td>
+</tr>
+          `;
+          data.innerHTML += row;
+        });
+      });
+  }
+
+
+
+
+
+  
+   function deleteBook(id) {
+  if (confirm("Are you sure you want to delete book ID " + id + "?")) {
+    fetch("http://localhost:8080/RemoveMyBook/" + id, {
+      method: "DELETE"
+    })
+    .then(response => {
+      if (response.ok) {
+        alert("Book deleted successfully!");
+        location.reload(); // 🔄 Refresh page after delete
+      } else {
+        alert("Error deleting book");
+      }
+    })
+    .catch(error => {
+      console.error("Error:", error);
+      alert("Something went wrong!");
+    });
+  }
+}
+ 
+
+function showBookDetails(id) {
+  fetch("http://localhost:8080/ShowById/" + id)
+    .then(response => response.json())
+    .then(book => {
+      document.getElementById("detail-id").innerText = book.id;
+      document.getElementById("detail-name").innerText = book.name;
+      document.getElementById("detail-authorName").innerText = book.authorName;
+      document.getElementById("detail-price").innerText = book.price;
+      document.getElementById("BookDetails").style.display = "block";
+
+      // Optional: hide table when showing details
+      document.getElementById("MyBooks").style.display = "none";
+    })
+    .catch(error => console.error("Error fetching book details:", error));
+}
+
+function closeDetails() {
+  document.getElementById("BookDetails").style.display = "none";
+  document.getElementById("MyBooks").style.display = "block";
+}
+
+
+
+ </script>
+
+  </body>
+ </html>
